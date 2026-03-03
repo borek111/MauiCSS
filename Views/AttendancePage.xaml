@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:LosowanieDoOdpowiedzi.Models"
+             x:Class="LosowanieDoOdpowiedzi.Views.AttendancePage"
+             Title="Obecnosc"
+             StyleClass="main-container">
+
+    <ScrollView StyleClass="main-container">
+        <VerticalStackLayout StyleClass="page-stack">
+
+            <!-- Header -->
+            <Frame StyleClass="header-section">
+                <VerticalStackLayout StyleClass="header-stack">
+                    <Label StyleId="main-title"
+                           Text="Sprawdzanie obecnosci"
+                           StyleClass="centered"/>
+                    <Label x:Name="ClassNameLabel"
+                           StyleId="subtitle"
+                           Text=""
+                           StyleClass="centered"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Quick Actions -->
+            <Frame StyleClass="card">
+                <HorizontalStackLayout StyleClass="button-row">
+                    <Button Text="Wszyscy obecni"
+                            StyleClass="btn-success btn-small"
+                            Clicked="OnAllPresentClicked"/>
+                    <Button Text="Wszyscy nieobecni"
+                            StyleClass="btn-danger btn-small"
+                            Clicked="OnAllAbsentClicked"/>
+                    <Button Text="Zapisz"
+                            StyleClass="btn-primary btn-small"
+                            Clicked="OnSaveClicked"/>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Attendance List -->
+            <Frame StyleClass="card">
+                <VerticalStackLayout StyleClass="list-stack">
+                    <Label Text="Lista obecnosci" StyleClass="title-label"/>
+                    <CollectionView x:Name="AttendanceListView"
+                                    StyleId="student-list"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Student">
+                                <Frame StyleClass="attendance-item">
+                                    <Grid ColumnDefinitions="50,*,Auto" StyleClass="attendance-grid">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding Number}"
+                                               StyleClass="student-number v-center"/>
+                                        <VerticalStackLayout Grid.Column="1" StyleClass="v-center">
+                                            <Label Text="{Binding Name}"
+                                                   StyleClass="highlight-text"/>
+                                            <Label Text="{Binding PresenceText}"
+                                                   StyleClass="body-text"/>
+                                        </VerticalStackLayout>
+                                        <Switch Grid.Column="2"
+                                                IsToggled="{Binding IsPresent}"
+                                                StyleClass="v-center"/>
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:LosowanieDoOdpowiedzi.Models"
+             x:Class="LosowanieDoOdpowiedzi.Views.StudentListPage"
+             Title="Lista uczniow"
+             StyleClass="main-container">
+
+    <ScrollView StyleClass="main-container">
+        <VerticalStackLayout StyleClass="page-stack">
+
+            <!-- Header -->
+            <Frame StyleClass="header-section">
+                <VerticalStackLayout StyleClass="header-stack">
+                    <Label StyleId="main-title"
+                           Text="Lista uczniow"
+                           StyleClass="centered"/>
+                    <Label x:Name="ClassNameLabel"
+                           StyleId="subtitle"
+                           Text=""
+                           StyleClass="centered"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Add Student Section -->
+            <Frame StyleClass="card">
+                <VerticalStackLayout StyleClass="section-stack">
+                    <Label Text="Dodaj ucznia" StyleClass="title-label"/>
+                    <Entry x:Name="StudentNameEntry"
+                           StyleClass="entry-field"
+                           Placeholder="Imie i nazwisko ucznia..."/>
+                    <Button Text="Dodaj ucznia"
+                            StyleClass="btn-primary"
+                            Clicked="OnAddStudentClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Student List -->
+            <Frame StyleClass="card">
+                <VerticalStackLayout StyleClass="section-stack">
+                    <Label Text="Uczniowie" StyleClass="title-label"/>
+                    <CollectionView x:Name="StudentCollectionView"
+                                    StyleId="student-list"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Student">
+                                <Frame StyleClass="student-item">
+                                    <Grid ColumnDefinitions="50,*,Auto,Auto" ColumnSpacing="10">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding Number}"
+                                               StyleClass="student-number v-center"/>
+                                        <VerticalStackLayout Grid.Column="1" StyleClass="v-center">
+                                            <Label Text="{Binding Name}"
+                                                   StyleClass="highlight-text"/>
+                                            <Label Text="{Binding StatusText}"
+                                                   StyleClass="body-text"/>
+                                        </VerticalStackLayout>
+                                        <Button Grid.Column="2"
+                                                Text="Edytuj"           
+                                                StyleClass="btn-secondary btn-small"
+                                                CommandParameter="{Binding Number}"
+                                                Clicked="OnEditStudentClicked"/>
+                                        <Button Grid.Column="3"
+                                                Text="Usun"
+                                                StyleClass="btn-danger btn-small"
+                                                CommandParameter="{Binding Number}"
+                                                Clicked="OnDeleteStudentClicked"/>
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                        <CollectionView.EmptyView>
+                            <VerticalStackLayout StyleClass="empty-view">
+                                <Label Text="Brak uczniow w tej klasie"
+                                       StyleClass="body-text centered"/>
+                            </VerticalStackLayout>
+                        </CollectionView.EmptyView>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

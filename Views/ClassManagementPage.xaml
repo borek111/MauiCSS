@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:LosowanieDoOdpowiedzi.Models"
+             x:Class="LosowanieDoOdpowiedzi.Views.ClassManagementPage"
+             x:DataType="models:AllClasses"
+             Title="Zarzadzanie klasami"
+             StyleClass="main-container">
+
+    <ScrollView StyleClass="main-container">
+        <VerticalStackLayout StyleClass="page-stack">
+
+            <!-- Header -->
+            <Frame StyleClass="header-section">
+                <VerticalStackLayout StyleClass="header-stack">
+                    <Label StyleId="main-title"
+                           Text="Zarzadzanie klasami"
+                           StyleClass="centered"/>
+                    <Label StyleId="subtitle"
+                           Text="Dodawaj, edytuj i usuwaj klasy"
+                           StyleClass="centered"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Add New Class Section -->
+            <Frame StyleClass="card">
+                <VerticalStackLayout StyleClass="section-stack">
+                    <Label Text="Dodaj nowa klase" StyleClass="title-label"/>
+                    <Entry x:Name="NewClassNameEntry"
+                           StyleClass="entry-field"
+                           Placeholder="Wpisz nazwe klasy (np. 1A, 2B)..."/>
+                    <Button Text="Dodaj klase"
+                            StyleClass="btn-primary"
+                            Clicked="OnAddClassClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Existing Classes List -->
+            <Frame StyleClass="card">
+                <VerticalStackLayout StyleClass="section-stack">
+                    <Label Text="Istniejace klasy" StyleClass="title-label"/>
+                    <CollectionView x:Name="ClassListView"
+                                    StyleId="student-list"
+                                    ItemsSource="{Binding Classes}"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:SchoolClass">
+                                <Frame StyleClass="student-item">
+                                    <HorizontalStackLayout StyleClass="list-row">
+                                        <Label Text="{Binding Name}"
+                                               StyleClass="highlight-text v-center list-item-name"/>
+                                        <Label Text="{Binding StudentCountText, StringFormat=' {0}'}"
+                                               StyleClass="body-text v-center"/>
+
+                                        <Button Text="Uczniowie"
+                                                StyleClass="btn-secondary btn-small"
+                                                CommandParameter="{Binding Name}"
+                                                Clicked="OnViewStudentsClicked"/>
+
+                                        <Button Text="Edytuj"
+                                                StyleClass="btn-secondary btn-small"
+                                                CommandParameter="{Binding Name}"
+                                                Clicked="OnEditClassClicked"/>
+                                        <Button Text="Usun"
+                                                StyleClass="btn-danger btn-small"
+                                                CommandParameter="{Binding Name}"
+                                                Clicked="OnDeleteClassClicked"/>
+                                    </HorizontalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                        <CollectionView.EmptyView>
+                            <VerticalStackLayout StyleClass="empty-view">
+                                <Label Text="Nie dodano jeszcze zadnych klas"
+                                       StyleClass="body-text centered"/>
+                            </VerticalStackLayout>
+                        </CollectionView.EmptyView>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

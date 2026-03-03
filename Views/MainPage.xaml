@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LosowanieDoOdpowiedzi.Views.MainPage"
+             Title="Losowanie do odpowiedzi"
+             StyleClass="main-container"
+             StyleId="main-page">
+
+    <ScrollView StyleClass="main-container" StyleId="main-scroll">
+        <VerticalStackLayout StyleClass="page-stack">
+
+            <!-- Header Section -->
+            <Frame StyleClass="header-section">
+                <VerticalStackLayout StyleClass="header-stack">
+                    <Label StyleId="main-title"
+                           Text="System Losowania"
+                           StyleClass="centered"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                    <Label StyleId="subtitle"
+                           Text="Wybierz klase i losuj ucznia do odpowiedzi"
+                           StyleClass="centered"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Class Selection -->
+            <Frame StyleClass="card">
+                <VerticalStackLayout StyleClass="section-stack">
+                    <Label Text="Wybierz klase:"
+                           StyleClass="title-label"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Picker x:Name="ClassPicker"
+                            StyleId="class-picker"
+                            SelectedIndexChanged="OnClassSelected"
+                            HorizontalOptions="Center"
+                            WidthRequest="420"/>
+
+                    <HorizontalStackLayout StyleClass="button-row"
+                                           HorizontalOptions="Center">
+                        <Button Text="Zarzadzaj klasami"
+                                StyleClass="btn-secondary"
+                                Clicked="OnManageClassesClicked"/>
+                        <Button Text="Odswiez"
+                                StyleClass="btn-secondary"
+                                Clicked="OnRefreshClicked"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Lucky Number Section -->
+            <Frame x:Name="LuckyNumberFrame" StyleClass="lucky-frame" IsVisible="False">
+                <VerticalStackLayout StyleClass="header-stack">
+                    <Label Text="Szczesliwy numerek"
+                           StyleClass="title-label centered"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                    <Label x:Name="LuckyNumberLabel"
+                           StyleId="lucky-number-display"
+                           Text="-"
+                           StyleClass="centered"/>
+                    <Label x:Name="LuckyNumberInfoLabel"
+                           StyleClass="body-text centered"
+                           Text=""/>
+                    <Button x:Name="GenerateLuckyBtn"
+                            Text="Losuj nowy numerek"
+                            StyleClass="btn-warning"
+                            Clicked="OnGenerateLuckyNumber"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Statistics Panel -->
+            <Frame x:Name="StatsFrame" StyleId="stats-panel" IsVisible="False">
+                <VerticalStackLayout StyleClass="section-stack">
+                    <Label Text="Statystyki klasy"
+                           StyleClass="title-label"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="Auto"
+                          HorizontalOptions="Fill">
+                        <VerticalStackLayout Grid.Column="0"
+                                             HorizontalOptions="Center"
+                                             Spacing="6">
+                            <Label Text="Wszyscy uczniowie"
+                                   StyleClass="stat-label word-wrap"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label x:Name="TotalStudentsLabel"
+                                   Text="0"
+                                   StyleClass="stat-value"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+
+                        <Grid Grid.Column="1" RowDefinitions="Auto,Auto" RowSpacing="6"
+                              HorizontalOptions="Center">
+                            <Label Grid.Row="0"
+                                   Text="Obecni na lekcji"
+                                   StyleClass="stat-label word-wrap"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Grid.Row="1"
+                                   x:Name="PresentStudentsLabel"
+                                   Text="0"
+                                   StyleClass="stat-value"
+                                   HorizontalTextAlignment="Center"/>
+                        </Grid>
+
+                        <VerticalStackLayout Grid.Column="2"
+                                             HorizontalOptions="Center"
+                                             Spacing="6">
+                            <Label Text="Do losowania"
+                                   StyleClass="stat-label word-wrap"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label x:Name="AvailableStudentsLabel"
+                                   Text="0"
+                                   StyleClass="stat-value"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="3"
+                                             HorizontalOptions="Center"
+                                             Spacing="6">
+                            <Label Text="Juz odpowiadali"
+                                   StyleClass="stat-label word-wrap"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label x:Name="AnsweredStudentsLabel"
+                                   Text="0"
+                                   StyleClass="stat-value"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Selected Student Display -->
+            <Frame x:Name="SelectedStudentFrame" StyleClass="highlight-frame" IsVisible="False">
+                <VerticalStackLayout StyleClass="section-stack">
+                    <Label Text="Wylosowana osoba:"
+                           StyleClass="subtitle-label centered"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                    <Label x:Name="SelectedStudentLabel"
+                           StyleId="selected-student"
+                           Text=""
+                           StyleClass="centered"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Action Buttons -->
+            <Frame x:Name="ActionButtonsFrame" StyleClass="card" IsVisible="False">
+                <VerticalStackLayout StyleClass="action-stack">
+                    <Button x:Name="PickButton"
+                            StyleId="pick-button"
+                            Text="LOSUJ UCZNIA"
+                            Clicked="OnPickStudentClicked"
+                            HorizontalOptions="Center"/>
+
+                    <HorizontalStackLayout StyleClass="button-row"
+                                           HorizontalOptions="Center">
+                        <Button Text="Lista uczniow"
+                                StyleClass="btn-secondary"
+                                Clicked="OnViewStudentListClicked"/>
+                        <Button Text="Obecnosc"
+                                StyleClass="btn-secondary"
+                                Clicked="OnManageAttendanceClicked"/>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout StyleClass="button-row"
+                                           HorizontalOptions="Center">
+                        <Button Text="Reset odpytanych"
+                                StyleClass="btn-warning btn-small"
+                                Clicked="OnResetAnsweredClicked"/>
+                        <Button Text="Reset obecnosci"
+                                StyleClass="btn-warning btn-small"
+                                Clicked="OnResetAttendanceClicked"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- No Class Message -->
+            <Frame x:Name="NoClassFrame" StyleClass="card" IsVisible="True">
+                <VerticalStackLayout StyleClass="centered-stack">
+                    <Label Text="Brak klas"
+                           StyleClass="title-label centered"/>
+                    <Label Text="Dodaj klase, aby rozpoczac losowanie"
+                           StyleClass="body-text centered"/>
+                    <Button Text="Dodaj pierwsza klase"
+                            StyleClass="btn-primary"
+                            Clicked="OnManageClassesClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

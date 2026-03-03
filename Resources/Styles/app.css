@@ -1,0 +1,271 @@
+^ContentPage {
+    background-color: #008080;
+}
+
+ScrollView {
+    background-color: #008080;
+}
+
+
+Label {
+    color: #000000;
+}
+
+
+.main-container {
+    padding: 10;
+    background-color: #008080;
+}
+
+.page-stack {
+    padding: 20;
+    -maui-spacing: 15;
+}
+
+.header-stack {
+    -maui-spacing: 5;
+}
+
+.section-stack {
+    -maui-spacing: 10;
+}
+
+.list-stack {
+    -maui-spacing: 5;
+}
+
+.action-stack {
+    -maui-spacing: 15;
+}
+
+.button-row {
+    -maui-spacing: 10;
+}
+
+.centered-stack {
+    -maui-spacing: 10;
+}
+
+.attendance-grid {
+    column-gap: 10;
+}
+
+.list-row {
+    -maui-spacing: 10;
+}
+
+.empty-view {
+    padding: 20;
+}
+
+.stat-block {
+    -maui-spacing: 6;
+}
+
+^Layout {
+    -maui-spacing: 10;
+}
+
+
+Frame, .card {
+    background-color: #E6E6E6;
+    border-color: #2E2E2E;
+    border-radius: 0;
+    padding: 15;
+    margin: 10;
+}
+
+
+.header-section {
+    background-color: #000080;
+    padding: 10;
+    border-color: #DFDFDF;
+}
+
+.header-section Label {
+    color: #000000;
+}
+
+
+#main-title {
+    font-size: 24;
+    text-align: center;
+    margin: 10 0;
+}
+
+#subtitle {
+    font-size: 14;
+    text-align: center;
+    font-style: italic;
+}
+
+.title-label {
+    font-size: 18;
+}
+
+.subtitle-label {
+    font-size: 16;
+}
+
+.body-text {
+    font-size: 14;
+}
+
+.stat-value {
+    font-size: 22;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 12;
+    text-align: center;
+}
+
+
+Button {
+    background-color: #D9D9FF;
+    color: #000000;
+    border-width: 2;
+    border-color: #3A3A3A;
+    border-radius: 0;
+    margin: 5;
+    height: 45;
+}
+
+.btn-primary {
+    background-color: #B5B5FF;
+    border-width: 3;
+}
+
+.btn-secondary {
+    background-color: #E0E0E0;
+}
+
+.btn-warning {
+    background-color: #FFD56A;
+}
+
+.btn-success {
+    background-color: #90EE90;
+}
+
+.btn-danger {
+    background-color: #FF6B6B;
+}
+
+.btn-small {
+    padding: 5;
+    font-size: 12;
+    height: 35;
+}
+
+
+Picker {
+    background-color: #FFFFFF;
+    color: #000000;
+    margin: 10;
+}
+
+Entry {
+    background-color: #FFFFFF;
+    color: #000000;
+    margin: 10;
+}
+
+.entry-field {
+    -maui-placeholder-color: #555555;
+}
+
+
+.lucky-frame {
+    border-color: #000000;
+}
+
+#lucky-number-display {
+    font-size: 48;
+    color: #B00020;
+    text-align: center;
+    padding: 10;
+    background-color: #FFFFFF;
+    margin: 15;
+}
+
+.highlight-frame {
+    background-color: #F0F0F0;
+    border-color: #000080;
+}
+
+#selected-student {
+    font-size: 32;
+    text-align: center;
+    padding: 20;
+    background-color: #FFFFFF;
+    margin: 15;
+}
+
+#pick-button {
+    font-size: 20;
+    border-width: 3;
+    margin: 15;
+    height: 60;
+}
+
+#stats-panel {
+    padding: 15;
+    border-color: #2E2E2E;
+    background-color: #EAEAEA;
+}
+
+
+.titlebar {
+    padding: 5;
+    background-color: #000080;
+}
+
+#titlebar-title {
+    font-size: 16;
+    color: #FFFFFF;
+}
+
+
+.student-item, .attendance-item {
+    background-color: #F5F5F5;
+    border-color: #CCCCCC;
+    border-radius: 0;
+    padding: 8;
+    margin: 3;
+}
+
+    .student-item > Grid,
+    .attendance-item > Grid {
+        padding: 6;
+        column-gap: 14;
+    }
+
+.student-number {
+    font-size: 16;
+    text-align: center;
+}
+
+.highlight-text {
+    font-size: 16;
+}
+
+#student-list {
+    margin: 5;
+}
+
+
+Switch {
+    -maui-thumb-color: #CC3344;
+}
+
+
+.error-text {
+    color: #B00020;
+    background-color: #FFFFFF;
+}
+
+.warning-text {
+    color: #8A4B00;
+}
